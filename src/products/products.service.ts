@@ -146,6 +146,20 @@ export class ProductsService {
     await this.productRepository.remove(product);
   }
 
+  async deleteAllProducts() {
+    const queryBuilder = this.productRepository.createQueryBuilder('product');
+
+    try {
+      return await queryBuilder
+        .delete()
+        //.where({}) // TypeORM bloquea delete() con criterios vacíos para evitar borrar toda la tabla por accidente
+        .execute();
+
+    } catch (error: unknown) {
+      this.handleDBExeptions(error);
+    }
+  }
+
   private handleDBExeptions(error: unknown) {
 
     if (error instanceof HttpException) {

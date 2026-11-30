@@ -4,6 +4,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 
 import { ProductsModule } from './products/products.module.js';
 import { CommonModule } from './common/common.module.js';
+import { SeedModule } from './seed/seed.module.js';
 
 @Module({
   imports: [
@@ -17,9 +18,11 @@ import { CommonModule } from './common/common.module.js';
       database: process.env.DB_NAME,
       autoLoadEntities: true,
       synchronize: true, // en desarrollo
+      //logging: true,
     }),
     ProductsModule,
-    CommonModule
+    CommonModule,
+    SeedModule
   ],
   controllers: [],
   providers: [],

@@ -14,5 +14,9 @@ import { Product, ProductImage } from './entities/index.js';
   ],
   controllers: [ProductsController],
   providers: [ProductsService],
+  exports: [
+    ProductsService,
+    TypeOrmModule,
+  ]
 })
 export class ProductsModule { }
