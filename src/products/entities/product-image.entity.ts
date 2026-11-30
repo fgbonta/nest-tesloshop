@@ -2,7 +2,7 @@ import { Column, Entity, ManyToOne, PrimaryGeneratedColumn, type Relation } from
 
 import { Product } from "./product.entity.js";
 
-@Entity()
+@Entity({ name: 'product_images' })
 export class ProductImage {
 
     @PrimaryGeneratedColumn('increment')
