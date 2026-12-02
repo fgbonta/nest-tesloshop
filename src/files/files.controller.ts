@@ -1,7 +1,9 @@
-import { BadRequestException, Controller, Post, UploadedFile, UseInterceptors } from '@nestjs/common';
-import { FilesService } from './files.service.js';
+import { Controller, Get, Param, Post, UploadedFile, UseInterceptors } from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
-import { fileFilter } from './helpers/file-filter.helper.js';
+import { diskStorage } from 'multer';
+
+import { FilesService } from './files.service.js';
+import { fileFilter, fileNamer } from './helpers/index.js';
 
 @Controller('files')
 export class FilesController {
@@ -17,16 +19,24 @@ export class FilesController {
   */
 
   @Post('product')
-  @UseInterceptors(FileInterceptor('file', { fileFilter: fileFilter }))
+  @UseInterceptors(FileInterceptor('file', {
+    fileFilter: fileFilter,
+    storage: diskStorage({
+      destination: './static/products',
+      filename: fileNamer
+    }),
+  }))
   uploadProductImage(
     @UploadedFile() file: Express.Multer.File
   ) {
-    if (!file) {
-      throw new BadRequestException('Make sure that the file is an image');
-    }
-
-    return {
-      fileName: file?.originalname,
-    };
+    return this.filesService.uploadProductImage(file);
   }
+
+  @Get('/product/:imageName')
+  findProductImage(
+    @Param('imageName') imageName: string
+  ) {
+    return this.filesService.getStaticProductImage(imageName);
+  }
+
 }
