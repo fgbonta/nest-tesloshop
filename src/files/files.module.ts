@@ -1,9 +1,11 @@
 import { Module } from '@nestjs/common';
 import { FilesService } from './files.service.js';
 import { FilesController } from './files.controller.js';
+import { ConfigModule } from '@nestjs/config';
 
 @Module({
+  imports: [ConfigModule],
   controllers: [FilesController],
   providers: [FilesService],
 })
-export class FilesModule {}
+export class FilesModule { }

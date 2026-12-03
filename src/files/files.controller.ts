@@ -1,5 +1,6 @@
-import { Controller, Get, Param, Post, UploadedFile, UseInterceptors } from '@nestjs/common';
+import { Controller, Get, Param, Post, Res, UploadedFile, UseInterceptors } from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
+import type { Response } from 'express';
 import { diskStorage } from 'multer';
 
 import { FilesService } from './files.service.js';
@@ -34,9 +35,10 @@ export class FilesController {
 
   @Get('/product/:imageName')
   findProductImage(
+    @Res() res: Response,
     @Param('imageName') imageName: string
   ) {
-    return this.filesService.getStaticProductImage(imageName);
+    const path = this.filesService.getStaticProductImage(imageName);
+    return res.sendFile(path);
   }
-
 }
